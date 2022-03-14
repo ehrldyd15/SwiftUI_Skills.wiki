@@ -141,7 +141,9 @@ WifiImageView 하위 뷰는 여전히 wiwfiEnable라는 State property에 접근
         }
     }
 
+참고자료
 
+https://huniroom.tistory.com/entry/SwiftUI-state-property
 
 
 
