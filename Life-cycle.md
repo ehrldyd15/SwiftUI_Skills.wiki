@@ -143,7 +143,9 @@ onAppear와 유사하지만 disappear될 떄 수행되는 메소드이다.
 
    DetailView onDisAppear
 
-   
+**참고자료**
+
+https://zeddios.tistory.com/936
 
 
 
