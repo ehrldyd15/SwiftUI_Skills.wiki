@@ -7,3 +7,29 @@
  3. @ObservedObject와 함꼐 사용하는 타입은 ObservavleObject프로토콜을 따라야 함.
  4. ObservedObject가 데이터가 변경되었음을 view에 알리는 방법은 여러가지가 있지만 가장 쉬운 방법은 @Published프로퍼티 래퍼를 사용한다.
 
+## 전체코드 
+
+    class UserProgress: ObservableObject {
+        @Published var score = 0
+    }
+
+    struct InnerView: View {
+        @ObservedObject var progress: UserProgress
+        
+        var body: some View {
+            Button("Increase Score") {
+                progress.score += 1
+            }
+        }
+    }
+
+    struct ContentView: View {
+        @StateObject var progress = UserProgress()
+        
+        var body: some View {
+            VStack {
+                Text("Your score is \(progress.score)")
+                InnerView(progress: progress)
+            }
+        }
+    }
