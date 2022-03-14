@@ -33,3 +33,7 @@
             }
         }
     }
+
+위와같이 UserProgress의 score앞에 @Published가 붙었기 때문에 score가 변경되면 view를 리로드하게 된다.
+
+참고로 UserProgress가 class인 이유는 ObservableObject가 class-bound프로토콜이기 때문이다.
