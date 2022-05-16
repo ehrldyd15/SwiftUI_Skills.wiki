@@ -139,13 +139,48 @@ LazyGrid의 인스펙터를 확인해보면 아래와 코드를 확인할 수 �
 
 <img width="971" alt="스크린샷 2022-05-16 오전 10 12 55" src="https://user-images.githubusercontent.com/46097621/168503794-6f24939c-e47e-4640-9995-1957896c8a48.png">
 
+이 인스펙터를 사용해보자. 우선 columns라는 변수를 만들어주고 할당한다.
 
+    let columns: [GridItem] = [
+        GridItem(.flexible(), spacing: nil, alignment: nil),
+        GridItem(.flexible(), spacing: nil, alignment: nil),
+        GridItem(.flexible(), spacing: nil, alignment: nil)
+    ]
 
+GridItem에 flexible()를 넣어 화면에 꽉 차게 한다.
 
+    import SwiftUI
+     
+    struct ContentView: View {
+        let columns: [GridItem] = [
+            GridItem(.flexible(), spacing: nil, alignment: nil),
+            GridItem(.flexible(), spacing: nil, alignment: nil),
+            GridItem(.flexible(), spacing: nil, alignment: nil)
+        ]
+        
+        var body: some View {
+            ScrollView {
+                LazyVGrid(
+                    columns: columns,
+                    alignment: .center,
+                    spacing: nil,
+                    pinnedViews: [],
+                    content: {
+                        ForEach(0..<50) { index in
+                            RoundedRectangle(cornerRadius: 10)
+                                .fill(Color.blue)
+                                .frame(height: 150)
+                        }
+                    })
+            }
+        }
+    }
 
+body의 LazyVGrid spacing을 수정해가면서 간격 조절해보도록 하자.
 
+<img width="1031" alt="스크린샷 2022-05-16 오전 10 17 40" src="https://user-images.githubusercontent.com/46097621/168504131-554e4c9d-1e59-4eb0-a23b-68be5079bb05.png">
 
-
+<img width="1032" alt="스크린샷 2022-05-16 오전 10 18 00" src="https://user-images.githubusercontent.com/46097621/168504147-1c75f7b4-77c2-4149-af90-e0cf0cbc5483.png">
 
 
 
