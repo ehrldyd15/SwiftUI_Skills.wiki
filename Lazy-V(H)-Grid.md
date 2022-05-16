@@ -79,6 +79,71 @@ GridItem(.adaptive(minimum: ) 레이아웃의 최소 사이즈를 100으로 일�
 
 <img width="430" alt="스크린샷 2022-05-16 오전 10 01 04" src="https://user-images.githubusercontent.com/46097621/168503146-51ea2699-4017-4ae6-818d-bce85da85dad.png">
 
+flexible의 최소값과 최대값을 할당해줘도 되지만, 두가지 모두 쓰지 않으면 자동으로 화면을 꽊 채운다.
+
+이렇게 하면 아이패드 또는 아이폰 미니를 사용해도 꽉찬 화면을 볼 수 있다.
+
+    let columns = [
+        GridItem(.flexible())
+    ]
+
+<img width="448" alt="스크린샷 2022-05-16 오전 10 03 06" src="https://user-images.githubusercontent.com/46097621/168503235-40ae330c-0fbb-4a18-ac76-0cccfb3d2d9b.png"> 
+
+만약 Layout쪽에 GridItem을 추가해보면?
+
+    let columns = [
+      //추가 하면 할수록 화면에 보여지는 개수가 변함
+        GridItem(.flexible()),
+        GridItem(.flexible()),
+        GridItem(.flexible()),
+        GridItem(.flexible())
+    ]
+
+<img width="1029" alt="스크린샷 2022-05-16 오전 10 05 06" src="https://user-images.githubusercontent.com/46097621/168503339-d547815a-bc83-414b-8a92-3e5e9d3cdc7f.png">
+
+화면의 여백이 너무 작다면 최대값을 주면 된다.
+
+    let columns = [
+        GridItem(.flexible(maximum: 80)),
+        GridItem(.flexible(maximum: 80))
+    ]
+
+<img width="398" alt="스크린샷 2022-05-16 오전 10 08 56" src="https://user-images.githubusercontent.com/46097621/168503544-9d9539f1-3a58-4063-9ac0-cafba1c0f945.png">
+
+    import SwiftUI
+     
+    struct ContentView: View {
+        let columns: [GridItem] = [
+            GridItem(.fixed(50), spacing: nil, alignment: nil),
+            GridItem(.fixed(50), spacing: nil, alignment: nil),
+            GridItem(.fixed(50), spacing: nil, alignment: nil),
+            GridItem(.fixed(50), spacing: nil, alignment: nil),
+            GridItem(.fixed(50), spacing: nil, alignment: nil)
+        ]
+
+        var body: some View {
+            LazyVGrid(columns: columns) {
+                ForEach(0..<50) { index in
+                    Rectangle()
+                        .frame(height: 50)
+                }
+            }
+        }
+    }
+
+<img width="185" alt="스크린샷 2022-05-16 오전 10 11 05" src="https://user-images.githubusercontent.com/46097621/168503683-f95366b5-0822-429d-a8aa-8d07203a01d2.png">
+
+### 고급 예제
+
+LazyGrid의 인스펙터를 확인해보면 아래와 코드를 확인할 수 있다.
+
+<img width="971" alt="스크린샷 2022-05-16 오전 10 12 55" src="https://user-images.githubusercontent.com/46097621/168503794-6f24939c-e47e-4640-9995-1957896c8a48.png">
+
+
+
+
+
+
 
 
 
