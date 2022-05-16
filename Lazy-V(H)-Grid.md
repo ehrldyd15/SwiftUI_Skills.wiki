@@ -10,7 +10,7 @@
 
  - Grid는 Horizontal Dirention으로 사진을 배열하여 화면을 구성하기 좋다. Instargram, Pinterest, Netflix가 이러한 경우
 
-## Grid
+## LazyVGrid
 
 <img width="479" alt="스크린샷 2022-05-16 오전 9 47 12" src="https://user-images.githubusercontent.com/46097621/168502336-f8175b4b-33c8-4264-8add-70b237de1070.png">
 
@@ -182,7 +182,125 @@ body의 LazyVGrid spacing을 수정해가면서 간격 조절해보도록 하자
 
 <img width="1032" alt="스크린샷 2022-05-16 오전 10 18 00" src="https://user-images.githubusercontent.com/46097621/168504147-1c75f7b4-77c2-4149-af90-e0cf0cbc5483.png">
 
+Section도 추가해 보자.
 
+    ScrollView {
+        LazyVGrid(
+            columns: columns,
+            alignment: .center,
+            spacing: 6,
+            pinnedViews: [],
+            content: {
+                Section(header:
+                            Text("첫 번째 섹션")
+                            .font(.title)
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .background(Color.accentColor)
+                ) {
+                    ForEach(0..<10) { index in
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(Color.white)
+                            .shadow(radius: 10)
+                            .frame(height: 150)
+                            .padding(5)
+                    }
+                }
+                
+                Section(header:
+                            Text("두 번째 섹션")
+                            .font(.title)
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .background(Color.accentColor)
+                        
+                ) {
+                    ForEach(0..<10) { index in
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(Color("Peach"))
+                            .frame(height: 150)
+                            .padding(5)
+                    }
+                }
+            })
+    }
 
+<img width="274" alt="스크린샷 2022-05-16 오전 10 23 08" src="https://user-images.githubusercontent.com/46097621/168504478-df44038a-5a51-4881-b428-2307490db247.png">
 
+## LazyHGrid
 
+위에서는 LazyVGrid를 사용했다면 가로로 스크롤을 배치하고 싶을 땐 LazyHGrid를 사용해야 한다.
+
+위에서 썼던 코드를 수정하여 사용하도록 하자. 
+
+수정해야 할 부분은 ScrollView와 LazyVGrid쪽이다.
+
+LazyVGrid에서 사용됐던 columns이 rows로 바뀐 것을 확인할 수 있다.
+
+<img width="554" alt="스크린샷 2022-05-16 오전 10 31 12" src="https://user-images.githubusercontent.com/46097621/168504988-0b4a25b2-0b53-4f0a-9019-80daae60c35d.png">
+
+    struct ContentView: View {
+        //목록을 1부터 1000까지 만듬
+        let data = Array(1...1000).map { "목록 \($0)"}
+        //화면을 그리드형식으로 꽉채워줌
+        let layout = [
+            GridItem(.flexible(maximum: 80)),
+            GridItem(.flexible(maximum: 80)),
+            GridItem(.flexible(maximum: 80)),
+            GridItem(.flexible(maximum: 80))
+        ]
+        
+        var body: some View {
+         //스크롤뷰를 horizontal로 수정
+            ScrollView(.horizontal) {
+              //LazyVGrid에서 LazyHGrid로 수정
+                LazyHGrid(rows:layout, spacing: 20) {
+                    ForEach(data, id: \.self) {i in
+                        VStack {
+                            Capsule()
+                                .fill(Color.yellow)
+                                .frame(height: 30)
+                            Text(i)
+                                .foregroundColor(.secondary)
+                        }
+                    }
+                }
+                .padding(.horizontal)
+            }
+
+<img width="425" alt="스크린샷 2022-05-16 오전 10 33 15" src="https://user-images.githubusercontent.com/46097621/168505149-866f6780-83dd-4ba8-9894-c2e56aa70113.png">
+
+위와 동일한 결과값에 동일한 코드
+
+    import SwiftUI
+     
+    struct ContentView: View {
+        //화면을 그리드형식으로 꽉채워줌
+        let layout = [
+            GridItem(.flexible(maximum: 80)),
+            GridItem(.flexible(maximum: 80)),
+            GridItem(.flexible(maximum: 80)),
+            GridItem(.flexible(maximum: 80))
+        ]
+        
+        var body: some View {
+            ScrollView(.horizontal) {
+                LazyHGrid(rows:layout, spacing: 20) {
+                    ForEach(0...1000, id: \.self) { i in
+                        VStack {
+                            Capsule()
+                                .fill(Color.yellow)
+                                .frame(height: 30)
+                            Text("목록 \(i)")
+                                .foregroundColor(.secondary)
+                        }
+                    }
+                }
+                .padding(.horizontal)
+            }
+        }
+    }
+
+### 자료출처 
+
+https://seons-dev.tistory.com/58
