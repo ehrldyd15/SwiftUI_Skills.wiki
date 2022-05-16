@@ -14,3 +14,75 @@
 
 <img width="479" alt="스크린샷 2022-05-16 오전 9 47 12" src="https://user-images.githubusercontent.com/46097621/168502336-f8175b4b-33c8-4264-8add-70b237de1070.png">
 
+LazyVGrid는 columns를 사용하여 반드시 GridItem이라는 매개변수를 같은 변수를 생성해줘야 한다.
+
+    struct ContentView: View {
+        //목록을 1부터 1000까지 만듬
+        let data = Array(1...1000).map { "목록 \($0)"}
+        
+        //화면을 그리드형식으로 꽉채워줌
+        let columns = [
+            GridItem(.adaptive(minimum: 100))
+        ]
+        
+        var body: some View {
+        
+        }
+    }
+
+GridItem(.adaptive(minimum: ) 레이아웃의 최소 사이즈를 100으로 일단 정해서 화면을 그리드 형식으로 꽉 차게 만든다. 
+
+이제 ScrollView로 화면을 구성해주도록 한다. 
+
+이 단계에서 알아야 할 것은 LazyVGrid이다. LazyVGrid를 작성해보면 어떻게 사용해야 할지 아래와 같이 나온다.
+
+<img width="563" alt="스크린샷 2022-05-16 오전 9 54 30" src="https://user-images.githubusercontent.com/46097621/168502778-76ef81be-2c11-49ff-9d7b-2953534feeac.png">
+
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: 20) {
+                ForEach(data, id: \.self) {i in
+                    Text(i)
+                }
+            }
+            .padding(.horizontal)
+        }
+    }
+
+<img width="481" alt="스크린샷 2022-05-16 오전 9 56 52" src="https://user-images.githubusercontent.com/46097621/168502890-4a5ab071-4057-413a-be2d-3d7e46ccec4f.png">
+
+만약 목록 위에 사진이나 도형을 추가하려면 VStack을 이용한다.
+
+    ScrollView {
+        LazyVGrid(columns: columns,  spacing: 20) {
+            ForEach(data, id: \.self) {i in
+             //VStack으로 도형추가
+               VStack {
+                    Capsule()
+                        .fill(Color.yellow)
+                        .frame(height: 50)
+                    Text(i)
+                        .foregroundColor(.secondary)
+                }
+            }
+        }
+        .padding(.horizontal)
+    }
+
+<img width="465" alt="스크린샷 2022-05-16 오전 9 59 13" src="https://user-images.githubusercontent.com/46097621/168503034-7c10a543-4b31-4817-8028-82f64611eb70.png">
+
+만약 '목록1' 부분을 한줄로 꽉 채우고 싶다면?
+
+위에서는 'let columns = [ GridItem(.adaptive(minimum: 100))' 최소 레이아웃 사이즈를 100으로 설정했다. 
+
+이 부분을 수정하려면 .adaptive()를 삭제하고 .flexibel() 확장자를 사용한다.
+
+<img width="430" alt="스크린샷 2022-05-16 오전 10 01 04" src="https://user-images.githubusercontent.com/46097621/168503146-51ea2699-4017-4ae6-818d-bce85da85dad.png">
+
+
+
+
+
+
+
+
