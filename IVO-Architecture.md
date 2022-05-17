@@ -1,4 +1,4 @@
-# IOV Architecture
+# IVO Architecture
 
 ## SwiftUI에 IVO가 적용된 배경
 
