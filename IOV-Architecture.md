@@ -30,7 +30,7 @@ Obsseved가 class인 이유는 ObservableObject가 class-bound프로토콜이기
 
 ![스크린샷 2022-05-17 오전 9 56 25](https://user-images.githubusercontent.com/46097621/168706159-acb57a74-870b-4178-8600-bcde6694ba3c.png)
 
-View에서는 obsseved의 fetch함수를 싱행시킨다.
+View에서는 View를 그리는 작업과 동시에 observed의 fetch함수를 실행시켜 데이터를 바인딩한다.
 
 ### 참고자료
 
