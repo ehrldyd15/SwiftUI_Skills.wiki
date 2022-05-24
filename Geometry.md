@@ -70,11 +70,11 @@ GeometryProxy는 GeometryReader, 즉 Container View의 크기와 위치에 접�
 
 하나씩 살펴보자
 
-1. size
+**1. size**
 
 Container View의 size. 위 코드 예제에서도 사용했는데, GeometryReader의 크기에 접근할 수 있다.
 
-2. safeAreaInsets
+**2. safeAreaInsets**
 
 Safe Area 정보에 접근할 수 있다. 
 
@@ -108,7 +108,7 @@ GeometryReader라는 View 자체가 가용할 수 있는 공간 안에서 얼마
 
 상위 VStack에서 이 anotherView가 사용할 수 있는 최대 영역을 제안해줬고, 그 영역 내에는 Safe Area가 없으므로 같은 값에 접근해도 0이 나온다.
 
-3. frame
+**3. frame**
 
 상위 View로부터 제안받은 공간'을 사각형(CGRect)로 받을 수 있다. 
 
