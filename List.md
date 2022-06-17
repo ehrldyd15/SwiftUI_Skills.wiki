@@ -133,6 +133,10 @@ EditButton를 추가하면 오른쪽에 보이는 햄버거 버튼으로 리스�
 
 <img width="938" alt="스크린샷 2022-06-17 오후 4 56 19" src="https://user-images.githubusercontent.com/46097621/174253329-eee5f1ed-c05d-496c-9490-c6054deadb48.png">
 
+list에는 기본적으로 padding이 들어가있다. 이미지를 적용시켜보면 더 쉽게 볼 수 있다. 
+
+이 여백을 설정하고 싶으면 listRowInsets 를 사용하면된다.
+
 ### 참고자료 
 
 https://seons-dev.tistory.com/entry/SwiftUI-List
