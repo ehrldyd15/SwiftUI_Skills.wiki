@@ -48,7 +48,7 @@ ActivityIndicator를 사용해보자
                 uiView.stopAnimating()
             }
         }
-         ✅ // Binding 변수를 이용해서 swfitUI로부터 감지한 상태 변화를 이용하여 Indicator를 start/stopt 시킨다.
+        ✅ // Binding 변수를 이용해서 swfitUI로부터 감지한 상태 변화를 이용하여 Indicator를 start/stopt 시킨다.
     }
 
 이렇게 내부는 UIKit지만 UIRepresentable로 감싼 struct가 생긴다.
