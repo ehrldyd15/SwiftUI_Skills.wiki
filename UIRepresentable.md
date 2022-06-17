@@ -54,7 +54,7 @@ ActivityIndicator를 사용해보자
 이렇게 내부는 UIKit지만 UIRepresentable로 감싼 struct가 생긴다.
 
     struct ContentView: View {
-        @State var isAnimating: Bool = false
+        @State var isAnimating: Bool = false ✅
         
         var body: some View {
             VStack {
