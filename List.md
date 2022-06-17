@@ -119,13 +119,19 @@ EditButton를 추가하면 오른쪽에 보이는 햄버거 버튼으로 리스�
 
 ## Selection in Lists
 
+<img width="907" alt="스크린샷 2022-06-17 오후 4 51 00" src="https://user-images.githubusercontent.com/46097621/174252301-35cec2c7-1c49-4348-98cd-6b2346dcdca4.png">
 
+.toolbar { EditButton() } 를 추가해 edit 버튼을 만들어준다.
 
+<img width="925" alt="스크린샷 2022-06-17 오후 4 50 03" src="https://user-images.githubusercontent.com/46097621/174252069-40381aef-f816-4d1f-9797-6efac4c4a0e8.png">
 
+화면에 몇개가 선택되었는지 하단에 텍스트가 나와야 하는데 버그가 있나.... 안나온다.
 
+## 리스트의 여백 설정 listRowInsets
 
+<img width="955" alt="스크린샷 2022-06-17 오후 4 56 05" src="https://user-images.githubusercontent.com/46097621/174253306-d75f2d16-b152-4186-a9a4-64eb0db11350.png">
 
-
+<img width="938" alt="스크린샷 2022-06-17 오후 4 56 19" src="https://user-images.githubusercontent.com/46097621/174253329-eee5f1ed-c05d-496c-9490-c6054deadb48.png">
 
 ### 참고자료 
 
