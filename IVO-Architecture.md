@@ -36,4 +36,4 @@ View에서는 View를 그리는 작업과 동시에 observed의 fetch함수를 �
 
 ### 참고자료
 
-https://www.youtube.com/watch?v=4uQ8ph9wPDc
+https://www.youtube.com/watch?v=SOA0IT7sxvc
