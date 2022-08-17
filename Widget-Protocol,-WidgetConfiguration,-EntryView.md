@@ -8,7 +8,7 @@
 
 조금 아래쪽에 이 코드를 먼저 살펴보자
 
-## Widget
+## Widget Protocol
 
 ![스크린샷 2022-08-16 오전 11 25 13](https://user-images.githubusercontent.com/46097621/184785131-ff5c9610-346f-48aa-970c-5ce7d5f8722d.png)
 
