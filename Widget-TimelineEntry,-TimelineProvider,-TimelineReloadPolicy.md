@@ -88,7 +88,7 @@ WidgetKit은 이런 위젯을 추가할 때와 같이 일시적인 상황에서 
 
 TimelineProviderContext라는 구조체이다. 
 
-([zeddios.tistory.com/1091](https://zeddios.tistory.com/1091)) 참고
+([TimelineProviderContext](https://github.com/ehrldyd15/SwiftUI_Skills/wiki/Widget-TimelineProviderContext)) 참고
 
 ### 2. 현재 상태 및 Widget상태가 변경 될 미래 날짜가 포함된 타임라인 엔트리 배열 요청
 
