@@ -1,4 +1,4 @@
-# Widget 2
+# Widget Protocol, WidgetConfiguration, EntryView
 
 ![스크린샷 2022-08-16 오전 11 19 53](https://user-images.githubusercontent.com/46097621/184784550-3ce42da2-0d2e-4484-88b4-68d0fc4fcbd7.png)
 
