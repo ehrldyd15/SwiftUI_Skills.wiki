@@ -160,7 +160,7 @@ atEnd로 주고 따로 refresh policy를 주지 않으면 계속 currentDate를 
 
 예를들어 6시에 끝났으면 6시 넘어서 timeline을 요청하고 새로운 timeline 배열은 [6시, 7시, 8시, 9시, 10시]가 되는 것이다.
 
-### after(date:)
+### 2. after(date:)
 
 WidgetKit이 새 타임라인을 요청할 미래 날짜를 지정하는 policy.
 
@@ -174,7 +174,7 @@ refresh policy가 after(2hr)이고, tileline은 [now, 1hr, 2hr, 3hr]이다.
 
 2hr가 넘었을 때 다시 timeline을 요청하는 것을 볼 수 있다.
 
-### never
+### 3. never
 
 WidgetKit은 앱이 `WidgetCenter`를 사용하여 WidgetKit에 새 타임라인을 요청하도록 지시 할 때 까지 
 
