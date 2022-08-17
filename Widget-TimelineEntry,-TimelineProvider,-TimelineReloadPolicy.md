@@ -1,4 +1,4 @@
-# Widget 3
+# Widget TimelineEntry, TimelineProvider, TimelineReloadPolicy
 
 ## TimelineEntry
 
