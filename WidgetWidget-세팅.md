@@ -1,4 +1,4 @@
-# Widget
+# Widget 세팅
 
 ## 위젯 세팅
 
